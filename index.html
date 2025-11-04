@@ -146,7 +146,7 @@ button:hover{
 <script>
 function shareWhatsApp(){
   const name=document.getElementById('name').value.trim()||'आपके दोस्त';
-  const msg=`🌕 Happy Guru Purnima! 🙏\n${name} की ओर से आपको गुरु पूर्णिमा की हार्दिक शुभकामनाएँ 💫\nज्ञान और आशीर्वाद से जीवन रोशन हो 🌼`;
+  const msg=`🌕 Happy Guru Purnima! 🙏\n${name} की ओर से आपको गुरु पूर्णिमा की हार्दिक शुभकामनाएँ 💫\nज्ञान और आशीर्वाद से जीवन रोशन हो 🌼\n👉 देखें यहाँ: https://guru-purnima-mu.vercel.app/`;
   const url=`https://wa.me/?text=${encodeURIComponent(msg)}`;
   window.open(url,'_blank');
 }
