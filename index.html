@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guru Purnima 🌕</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Great+Vibes&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ffe29f,#ffa99f);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  text-align:center;
+}
+.container{
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  width:90%;
+  max-width:400px;
+  animation:fadeIn 1.5s ease-in-out;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+img{
+  width:100%;
+  height:auto;
+  border-radius:15px;
+  margin-bottom:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+input{
+  width:100%;
+  padding:10px;
+  border:2px solid #fff;
+  border-radius:30px;
+  outline:none;
+  text-align:center;
+  margin-bottom:15px;
+  font-size:1em;
+}
+button{
+  background:transparent;
+  border:2px solid #fff;
+  color:#fff;
+  padding:10px 20px;
+  border-radius:30px;
+  font-size:1em;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+button:hover{
+  background:#fff;
+  color:#ff4081;
+  transform:scale(1.05);
+}
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:#fff;
+  color:#333;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+  width:80%;
+  max-width:300px;
+  text-align:center;
+  transition:transform 0.3s ease;
+  z-index:1000;
+}
+.popup.active{transform:translate(-50%,-50%) scale(1);}
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:rgba(255,255,255,0.8);
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0);}
+  100%{transform:translateY(100vh) rotate(360deg);}
+}
+#ad-top, #ad-bottom{
+  margin:10px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 🔹 Ad above GIF -->
+  <div id="ad-top">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '4cc2e3f2adae815d70b8191297afb969',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//orientsweptautopsy.com/4cc2e3f2adae815d70b8191297afb969/invoke.js"></script>
+  </div>
+
+  <a href="https://ibb.co/sJ3m3BhW">
+    <img src="https://i.ibb.co/h1878qkY/image-search-1762252789361.gif" alt="Guru Purnima Celebration">
+  </a>
+
+  <input type="text" id="name" placeholder="अपना नाम लिखें">
+  <button onclick="shareWhatsApp()">Share on WhatsApp 🙏</button>
+  <br><br>
+  <button onclick="togglePopup()" id="celebrateBtn">Celebrate Now 🌟</button>
+
+  <!-- 🔹 Ad below buttons -->
+  <div id="ad-bottom">
+    <script type="text/javascript">
+      atOptions = {
+        'key': '77cce5a1a06615565a729af13861d94e',
+        'format': 'iframe',
+        'height': 50,
+        'width': 320,
+        'params': {}
+      };
+    </script>
+    <script type="text/javascript" src="//orientsweptautopsy.com/77cce5a1a06615565a729af13861d94e/invoke.js"></script>
+  </div>
+
+</div>
+
+<div class="popup" id="popup">
+  <p>“Happy Guru Purnima! May the wisdom of your Gurus guide your path and brighten your soul. 🌕🙏”</p>
+</div>
+
+<script>
+function shareWhatsApp(){
+  const name=document.getElementById('name').value.trim()||'आपके दोस्त';
+  const msg=`🌕 Happy Guru Purnima! 🙏\n${name} की ओर से आपको गुरु पूर्णिमा की हार्दिक शुभकामनाएँ 💫\nज्ञान और आशीर्वाद से जीवन रोशन हो 🌼`;
+  const url=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+function togglePopup(){
+  const popup=document.getElementById('popup');
+  const btn=document.getElementById('celebrateBtn');
+  if(popup.classList.contains('active')){
+    popup.classList.remove('active');
+    btn.innerHTML='Celebrate Now 🌟';
+  }else{
+    popup.classList.add('active');
+    btn.innerHTML='Close ✨';
+  }
+}
+
+function createConfetti(){
+  for(let i=0;i<30;i++){
+    const c=document.createElement('div');
+    c.classList.add('confetti');
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    c.style.animationDuration=2+Math.random()*3+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+setInterval(createConfetti,700);
+</script>
+
+</body>
+</html>
